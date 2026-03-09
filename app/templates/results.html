@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inference Results | Brain Tumor Segmentation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(20, 25, 40, 0.7);
+            --primary: #4F46E5;
+            --primary-hover: #6366F1;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #06b6d4;
+
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--bg-color) 0%, #172033 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .ambient-light {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        .light-1 {
+            width: 40vw;
+            height: 40vw;
+            background: rgba(79, 70, 229, 0.15);
+            top: -10%;
+            left: 0%;
+        }
+
+        .light-2 {
+            width: 30vw;
+            height: 30vw;
+            background: rgba(6, 182, 212, 0.15);
+            bottom: 10%;
+            right: 0%;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            background: linear-gradient(to right, #fff, var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-title {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+        }
+
+        .stage-High {
+            color: var(--danger);
+        }
+
+        .stage-Low {
+            color: var(--warning);
+        }
+
+        .stage-Healthy {
+            color: var(--success);
+        }
+
+        .images-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.6);
+        }
+
+        .images-header {
+            margin-top: 0;
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 1rem;
+        }
+
+        .legend {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .color-box {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+        }
+
+        .cb-ncr {
+            background: rgba(0, 0, 255, 0.7);
+        }
+
+        .cb-ed {
+            background: rgba(0, 255, 0, 0.7);
+        }
+
+        .cb-et {
+            background: rgba(255, 0, 0, 0.7);
+        }
+
+        .images-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .image-card {
+            text-align: center;
+        }
+
+        .image-card h3 {
+            margin: 0 0 1rem 0;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .image-view {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s;
+        }
+
+        .image-view:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 30px rgba(79, 70, 229, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="ambient-light light-1"></div>
+    <div class="ambient-light light-2"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Analysis Report</h1>
+            <a href="{% url 'index' %}" class="back-btn">← New Scan</a>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-title">Tumor Percentage</span>
+                <span class="stat-value">{{ stats.percentage }}%</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-title">Detected Stage</span>
+                <span class="stat-value 
+                    {% if 'High' in stats.stage %}stage-High
+                    {% elif 'Low' in stats.stage %}stage-Low
+                    {% else %}stage-Healthy{% endif %}
+                ">{{ stats.stage }}</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-title">AI Confidence Score</span>
+                <span class="stat-value" style="color: var(--accent);">{{ confidence|floatformat:2 }}%</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-title">Predicted Volume</span>
+                <span class="stat-value">{{ stats.volume_pixels }} px</span>
+            </div>
+            {% if stats.dice %}
+            <div class="stat-card" style="border-left: 4px solid rgba(0, 0, 255, 0.7);">
+                <span class="stat-title">Whole Tumor (WT)</span>
+                <span class="stat-value">{{ stats.dice.WT }}%</span>
+            </div>
+            <div class="stat-card" style="border-left: 4px solid rgba(0, 255, 0, 0.7);">
+                <span class="stat-title">Tumor Core (TC)</span>
+                <span class="stat-value">{{ stats.dice.TC }}%</span>
+            </div>
+            <div class="stat-card" style="border-left: 4px solid rgba(255, 0, 0, 0.7);">
+                <span class="stat-title" style="color: var(--accent);">Enhancing (ET)</span>
+                <span class="stat-value">{{ stats.dice.ET }}%</span>
+            </div>
+            {% endif %}
+            {% if stats.extra_metrics %}
+            <div class="stat-card" style="border-left: 4px solid var(--accent);">
+                <span class="stat-title">IoU (Overlap)</span>
+                <span class="stat-value">{{ stats.extra_metrics.IoU }}%</span>
+            </div>
+            <div class="stat-card" style="border-left: 4px solid var(--accent);">
+                <span class="stat-title">Pixel Accuracy</span>
+                <span class="stat-value">{{ stats.extra_metrics.Accuracy }}%</span>
+            </div>
+            <div class="stat-card" style="border-left: 4px solid var(--warning);">
+                <span class="stat-title">PSNR (Quality)</span>
+                <span class="stat-value">{{ stats.extra_metrics.PSNR }} <span
+                        style="font-size: 1rem; font-weight: 300;">dB</span></span>
+            </div>
+            <div class="stat-card" style="border-left: 4px solid var(--danger);">
+                <span class="stat-title">Validation Loss</span>
+                <span class="stat-value">{{ stats.extra_metrics.Loss }}</span>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="images-section">
+            <h2 class="images-header">Diffusion Segmentation Overlays</h2>
+
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="color-box cb-ncr"></div> NCR / NET (Necrotic / Non-Enhancing)
+                </div>
+                <div class="legend-item">
+                    <div class="color-box cb-ed"></div> Edema (Peritumoral)
+                </div>
+                <div class="legend-item">
+                    <div class="color-box cb-et"></div> ET (Enhancing Tumor)
+                </div>
+            </div>
+
+            <div class="images-grid">
+                <div class="image-card">
+                    <h3>Axial Slice</h3>
+                    <img src="{{ axial_url }}" alt="Axial View" class="image-view">
+                </div>
+                <div class="image-card">
+                    <h3>Coronal Slice</h3>
+                    <img src="{{ coronal_url }}" alt="Coronal View" class="image-view">
+                </div>
+                <div class="image-card">
+                    <h3>Sagittal Slice</h3>
+                    <img src="{{ sagittal_url }}" alt="Sagittal View" class="image-view">
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

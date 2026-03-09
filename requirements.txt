@@ -1,0 +1,10 @@
+torch
+torchvision
+torchaudio
+nibabel
+numpy
+scipy
+matplotlib
+django
+pillow
+tqdm

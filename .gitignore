@@ -1,0 +1,30 @@
+# General Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.env
+venv/
+env/
+
+# Mac / Windows specifics
+.DS_Store
+Thumbs.db
+
+# Heavy Database / Logs
+db.sqlite3
+*.log
+
+# Large Medical Datasets & Weights (CRITICAL TO IGNORE)
+*.pth
+*.pt
+data/
+*.nii
+*.nii.gz
+*.zip
+*.tar.gz
+
+# Generated Images / Visualizations
+*.png
+*.jpg
+*.jpeg
